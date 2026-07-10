@@ -164,7 +164,7 @@
 </div>
 
 <div class="wrap">
-  <p class="intro">강사별로 <b>강좌</b>를 개설하고 <b>8주 커리큘럼</b>을 입력합니다. 본인 강좌는 편집, 다른 강사 강좌는 열람할 수 있어요. <b>센터장(이동길)</b>은 전체 편집이 가능합니다.</p>
+  <p class="intro">강사별로 <b>강좌</b>를 개설하고 <b>8주 커리큘럼</b>을 입력합니다. 본인 강좌는 편집, 다른 강사 강좌는 열람할 수 있어요. <b>센터장</b>은 전체 편집이 가능합니다.</p>
   <div class="inst-tabs" id="instTabs"></div>
   <div class="course-bar" id="courseBar"></div>
   <div id="stage"></div>
@@ -189,7 +189,7 @@ const INSTRUCTORS = [
   { name: '이은경', role: '글쓰기', color: 'blue' },
   { name: '김문영', role: '인문독서', color: 'violet' },
 ];
-const IDENTITIES = ['이은경', '김문영', '이동길'];
+const IDENTITIES = ['이은경', '김문영', '센터장'];
 const FIELDS = [
   { key: 'topic',    label: '주제',     ph: '이번 주 다룰 주제·소재' },
   { key: 'goal',     label: '학습목표', ph: '학생이 도달할 목표' },
@@ -242,12 +242,12 @@ function ensureActiveCourse() {
   const list = data[activeInst] || [];
   if (!list.find(c => c.course === activeCourse)) activeCourse = list.length ? list[0].course : null;
 }
-function canEdit(inst) { return me === inst || me === '이동길'; }
+function canEdit(inst) { return me === inst || me === '센터장'; }
 function courseObj() { return (data[activeInst] || []).find(c => c.course === activeCourse) || null; }
 
 function renderAll() { renderMeSelect(); renderInstTabs(); renderCourseBar(); renderStage(); }
 function renderMeSelect() {
-  $('meSelect').innerHTML = IDENTITIES.map(n => `<option value="${n}" ${n===me?'selected':''}>${n}${n==='이동길'?' (센터장)':''}</option>`).join('');
+  $('meSelect').innerHTML = IDENTITIES.map(n => `<option value="${n}" ${n===me?'selected':''}>${n}</option>`).join('');
 }
 function renderInstTabs() {
   $('instTabs').innerHTML = INSTRUCTORS.map(ins => {
@@ -362,7 +362,7 @@ function setMe(v) {
 function openWhoModal() {
   $('whoBtns').innerHTML = IDENTITIES.map(n => {
     const ins = INSTRUCTORS.find(i => i.name === n);
-    const desc = ins ? `${ins.role} 강사` : '센터장 · 전체 편집';
+    const desc = ins ? `${ins.role} 강사` : '전체 편집';
     return `<button class="who-btn" onclick="pickWho('${n}')">${n}<small>${desc}</small></button>`;
   }).join('');
   $('whoModal').classList.add('show');
